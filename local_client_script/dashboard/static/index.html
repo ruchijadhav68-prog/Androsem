@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f4">
+  <title>ANDROSEM | APK Analysis</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="ANDROSEM dashboard home">ANDRO<span>SEM</span></a>
+    <div class="topbar-meta"><span class="local-indicator"></span> LOCAL SESSION <span class="divider">/</span> STATIC MODE</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">ANDROID SECURITY RESEARCH</p>
+        <h1 id="page-title">APK analysis</h1>
+        <p class="intro-copy">Upload an APK file to analyze its characteristics and malware family.</p>
+      </div>
+    </section>
+
+    <section class="upload-panel" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / INPUT</p><h2 id="upload-title">Select an APK</h2></div>
+      </div>
+      <form id="upload-form">
+        <label id="drop-zone" class="drop-zone" for="apk-file">
+          <span class="upload-glyph" aria-hidden="true">↑</span>
+          <span class="drop-title">Choose an APK for analysis</span>
+          <span class="drop-subtitle">APK files only · file bytes are hashed, then discarded</span>
+          <input id="apk-file" name="apk" type="file" accept=".apk,application/vnd.android.package-archive" required>
+        </label>
+        <div id="selected-file" class="selected-file" hidden></div>
+        <div class="form-footer">
+          <button id="analyze-button" class="primary-button" type="submit" disabled>
+            <span>Run analysis</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <label class="group-picker-label" for="candidate-cluster">Similarity group</label>
+        <select id="candidate-cluster" name="candidate_cluster" class="group-picker">
+          <option value="new">Start a new candidate group</option>
+        </select>
+        <p class="group-picker-note">After each upload, its group stays selected for the next variant. Choose “Start a new candidate group” for a different family.</p>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="unknown-clusters" class="unknown-panel" aria-labelledby="unknown-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / OPEN-SET QUEUE</p><h2 id="unknown-title">Unknown samples</h2></div>
+        <span class="stage-status status-real">OPEN SET</span>
+      </div>
+      <div class="unknown-counts">
+        <div><strong id="unknown-count">0</strong><span>untrained samples</span></div>
+        <div><strong id="variety-count">0</strong><span>candidate varieties</span></div>
+        <div><strong id="trained-family-count">0</strong><span>learned families</span></div>
+      </div>
+      <p class="cluster-note">Samples stay unknown until a group is trained. Each group needs 3 distinct uploads.</p>
+      <div id="cluster-list" class="cluster-list" aria-live="polite"></div>
+      <p id="cluster-message" class="cluster-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="section-heading result-heading">
+        <div><p class="eyebrow">03 / PIPELINE</p><h2 id="results-title">Run status</h2></div>
+        <div id="run-id" class="run-id"></div>
+      </div>
+      <div id="input-summary" class="input-summary"></div>
+      <div id="demo-output" class="demo-output">
+        <div class="output-heading"><div><p class="eyebrow">SIMULATED OUTPUT</p><h3>Malware analysis preview</h3></div><span class="stage-status status-simulated">SIMULATED</span></div>
+        <p id="simulation-notice" class="simulation-notice" role="note"></p>
+        <div id="outcome-summary" class="outcome-summary"></div>
+        <div class="feature-preview">
+          <div class="feature-counts" id="feature-counts"></div>
+          <div><p class="feature-label">Semantic signals</p><div id="semantic-signals" class="semantic-signals"></div></div>
+        </div>
+        <div><p class="feature-label">Family scores</p><div id="family-scores" class="family-scores"></div></div>
+      </div>
+      <div class="report-actions">
+        <a id="json-report" class="secondary-button" href="#" download>Download JSON report</a>
+        <a id="html-report" class="secondary-button" href="#" download>Download HTML report</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>ANDROSEM MALWARE ANALYSIS</span>
+      <span>Family classification and open-set recognition.</span>
+    </footer>
+  </main>
+</body>
+</html>

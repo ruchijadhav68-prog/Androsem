@@ -1,0 +1,6 @@
+configuration,name,completed_folds,total_folds,status,closed_accuracy,closed_macro_precision,closed_macro_recall,closed_macro_f1,closed_weighted_f1,open_binary_accuracy,unknown_family_rejection_rate,known_family_false_rejection_rate,open_macro_precision,open_macro_recall,open_macro_f1,open_weighted_f1,training_seconds,inference_seconds,inference_samples
+A,Static features only,0,0,failed,,,,,,,,,,,,,,,
+B,LLM semantic features only,0,0,failed,,,,,,,,,,,,,,,
+C,Static and semantic fusion,0,0,failed,,,,,,,,,,,,,,,
+D,Closed-set classification without unknown detection,0,0,failed,,,,,,,,,,,,,,,
+E,Open-set classification with unknown detection,0,0,failed,,,,,,,,,,,,,,,

@@ -1,0 +1,203 @@
+{
+  "study": "AndroSem real-data ablation",
+  "data": "local_client_script/data/processed/fused_features",
+  "semantic_data": "local_client_script/data/processed/semantic_features",
+  "data_provenance": {
+    "status": "caller_supplied_not_independently_verified",
+    "note": "Record validation cannot independently establish corpus provenance."
+  },
+  "source_record_count": 0,
+  "held_out_families": [],
+  "splits": {
+    "strategy": "same deterministic family-stratified split plan per fold and feature mode",
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "seed": 42,
+    "hash_leakage_checks": "performed for every completed fold"
+  },
+  "model_configuration": {
+    "epochs": 20,
+    "batch_size": 32,
+    "hidden_dim": 32,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "normalization": "none",
+    "device": "cpu",
+    "seed": 42
+  },
+  "configuration_definitions": {
+    "A": {
+      "name": "Static features only",
+      "feature_mode": "static"
+    },
+    "B": {
+      "name": "LLM semantic features only",
+      "feature_mode": "semantic"
+    },
+    "C": {
+      "name": "Static and semantic fusion",
+      "feature_mode": "fused"
+    },
+    "D": {
+      "name": "Closed-set classification without unknown detection"
+    },
+    "E": {
+      "name": "Open-set classification with unknown detection"
+    }
+  },
+  "protocol": {
+    "A_to_C": "Each feature mode is evaluated with the same known-family classifier and centroid open-set detector.",
+    "D": "Closed-set classifier metrics on known-family test samples only; no unknown detector.",
+    "E": "Centroid open-set predictions using training-only centroids and validation-only threshold calibration.",
+    "D_and_E_reuse": "Both derive from the fused model in C; no extra training or test-driven choices.",
+    "training_time": "train_model wall-clock duration including checkpoint save.",
+    "inference_time": "embedding extraction plus known-sample classifier inference wall-clock duration."
+  },
+  "load_errors": {
+    "A": "[Errno 2] No such file or directory: 'local_client_script/data/processed/fused_features'",
+    "B": "Static/source-label baseline unavailable: [Errno 2] No such file or directory: 'local_client_script/data/processed/fused_features'",
+    "C": "Static/source-label baseline unavailable: [Errno 2] No such file or directory: 'local_client_script/data/processed/fused_features'"
+  },
+  "fold_results": {},
+  "comparison": [
+    {
+      "configuration": "A",
+      "name": "Static features only",
+      "completed_folds": 0,
+      "total_folds": 0,
+      "status": "failed",
+      "closed_accuracy": null,
+      "closed_macro_precision": null,
+      "closed_macro_recall": null,
+      "closed_macro_f1": null,
+      "closed_weighted_f1": null,
+      "open_binary_accuracy": null,
+      "unknown_family_rejection_rate": null,
+      "known_family_false_rejection_rate": null,
+      "open_macro_precision": null,
+      "open_macro_recall": null,
+      "open_macro_f1": null,
+      "open_weighted_f1": null,
+      "training_seconds": null,
+      "inference_seconds": null,
+      "inference_samples": null
+    },
+    {
+      "configuration": "B",
+      "name": "LLM semantic features only",
+      "completed_folds": 0,
+      "total_folds": 0,
+      "status": "failed",
+      "closed_accuracy": null,
+      "closed_macro_precision": null,
+      "closed_macro_recall": null,
+      "closed_macro_f1": null,
+      "closed_weighted_f1": null,
+      "open_binary_accuracy": null,
+      "unknown_family_rejection_rate": null,
+      "known_family_false_rejection_rate": null,
+      "open_macro_precision": null,
+      "open_macro_recall": null,
+      "open_macro_f1": null,
+      "open_weighted_f1": null,
+      "training_seconds": null,
+      "inference_seconds": null,
+      "inference_samples": null
+    },
+    {
+      "configuration": "C",
+      "name": "Static and semantic fusion",
+      "completed_folds": 0,
+      "total_folds": 0,
+      "status": "failed",
+      "closed_accuracy": null,
+      "closed_macro_precision": null,
+      "closed_macro_recall": null,
+      "closed_macro_f1": null,
+      "closed_weighted_f1": null,
+      "open_binary_accuracy": null,
+      "unknown_family_rejection_rate": null,
+      "known_family_false_rejection_rate": null,
+      "open_macro_precision": null,
+      "open_macro_recall": null,
+      "open_macro_f1": null,
+      "open_weighted_f1": null,
+      "training_seconds": null,
+      "inference_seconds": null,
+      "inference_samples": null
+    },
+    {
+      "configuration": "D",
+      "name": "Closed-set classification without unknown detection",
+      "completed_folds": 0,
+      "total_folds": 0,
+      "status": "failed",
+      "closed_accuracy": null,
+      "closed_macro_precision": null,
+      "closed_macro_recall": null,
+      "closed_macro_f1": null,
+      "closed_weighted_f1": null,
+      "open_binary_accuracy": null,
+      "unknown_family_rejection_rate": null,
+      "known_family_false_rejection_rate": null,
+      "open_macro_precision": null,
+      "open_macro_recall": null,
+      "open_macro_f1": null,
+      "open_weighted_f1": null,
+      "training_seconds": null,
+      "inference_seconds": null,
+      "inference_samples": null
+    },
+    {
+      "configuration": "E",
+      "name": "Open-set classification with unknown detection",
+      "completed_folds": 0,
+      "total_folds": 0,
+      "status": "failed",
+      "closed_accuracy": null,
+      "closed_macro_precision": null,
+      "closed_macro_recall": null,
+      "closed_macro_f1": null,
+      "closed_weighted_f1": null,
+      "open_binary_accuracy": null,
+      "unknown_family_rejection_rate": null,
+      "known_family_false_rejection_rate": null,
+      "open_macro_precision": null,
+      "open_macro_recall": null,
+      "open_macro_f1": null,
+      "open_weighted_f1": null,
+      "training_seconds": null,
+      "inference_seconds": null,
+      "inference_samples": null
+    }
+  ],
+  "semantic_feature_effect": {
+    "status": "incomplete",
+    "note": "Effect is computed only from paired completed folds; no result is inferred for failed configurations.",
+    "semantic_only_vs_static_closed_macro_f1": {
+      "status": "incomplete",
+      "reason": "No completed paired folds for A vs B.",
+      "paired_folds": [],
+      "mean_difference": null
+    },
+    "fused_vs_static_closed_macro_f1": {
+      "status": "incomplete",
+      "reason": "No completed paired folds for A vs C.",
+      "paired_folds": [],
+      "mean_difference": null
+    },
+    "semantic_only_vs_static_open_macro_f1": {
+      "status": "incomplete",
+      "reason": "No completed paired folds for A vs B.",
+      "paired_folds": [],
+      "mean_difference": null
+    },
+    "fused_vs_static_open_macro_f1": {
+      "status": "incomplete",
+      "reason": "No completed paired folds for A vs C.",
+      "paired_folds": [],
+      "mean_difference": null
+    }
+  },
+  "interpretation": "Semantic effect is not established because no complete paired real-data comparison is available."
+}

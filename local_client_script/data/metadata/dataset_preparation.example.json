@@ -1,0 +1,6 @@
+{
+  "dataset_root": "local_client_script/data/apks",
+  "dataset_source": "Drebin",
+  "metadata_path": "local_client_script/data/metadata/source_labels.csv",
+  "manifest_path": "local_client_script/data/metadata/manifest.json"
+}

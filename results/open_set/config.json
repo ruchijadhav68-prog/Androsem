@@ -1,0 +1,25 @@
+{
+  "held_out_family": "Adware",
+  "train_families": [
+    "Benign",
+    "Ransomware"
+  ],
+  "validation_size": 0,
+  "test_size": 7,
+  "embedding_dimension": 2,
+  "threshold": 1.0,
+  "distance_method": "euclidean",
+  "metrics": {
+    "unknown_precision": 1.0,
+    "unknown_recall": 1.0,
+    "unknown_f1": 1.0,
+    "unknown_detection_accuracy": 1.0,
+    "false_unknown_rate": 0.0,
+    "known_acceptance_rate": 0.0,
+    "unknown_rejection_rate": 1.0,
+    "known_total": 0,
+    "unknown_total": 7,
+    "known_predictions": 0,
+    "unknown_predictions": 7
+  }
+}

@@ -1,0 +1,32 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Node dependencies
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+
+# APK datasets
+DataSet/
+Dataset/
+datasets/
+data/raw/
+*.apk
+*.apks
+*.xapk
+*.dex
+
+# Model files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Logs and temporary files
+*.log

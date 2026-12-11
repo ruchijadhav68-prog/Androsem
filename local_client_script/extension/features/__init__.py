@@ -1,0 +1,1 @@
+"""Static feature extraction utilities."""
